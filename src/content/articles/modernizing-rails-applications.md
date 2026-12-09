@@ -1,7 +1,7 @@
 ---
 title: "Modernizing a Legacy Rails Project"
 description: "How we took a business-critical app from Rails 4.2 and Ruby 2.7 to Rails 7.1 and Ruby 3.2, swapped Hamlbars and CoffeeScript for Handlebars and ES6 with Decaffeinate, and cut dev boot time from ~10s to ~3s with Bootsnap."
-excerpt: "Learn how we transformed a legacy Rails application from outdated Ember 1.4 and CoffeeScript to modern a modern stack, improving performance and maintainability."
+excerpt: "How we moved a business-critical Rails 4.2 app to Rails 7.1 and Ruby 3.2: replacing Ember 1.4, CoffeeScript and Hamlbars with modern JavaScript, and cutting dev boot time from ~10s to ~3s."
 author: "Grzegorz Lisowski"
 publishedAt: "2024-12-18T00:00:00.000Z"
 updatedAt: "2024-12-18T00:00:00.000Z"
