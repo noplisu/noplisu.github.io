@@ -3,9 +3,9 @@ import JsonLd from '@/components/json-ld'
 import profile from '@/data/profile'
 import {
   absoluteUrl,
-  DEFAULT_IMAGE,
   pageMetadata,
   PERSON_ID,
+  PROFILE_PHOTO,
   SITE_DESCRIPTION,
   SITE_TITLE,
   SITE_URL,
@@ -34,7 +34,7 @@ const structuredData = {
       jobTitle: profile.title,
       description: profile.summary,
       url: SITE_URL,
-      image: absoluteUrl(DEFAULT_IMAGE),
+      image: absoluteUrl(PROFILE_PHOTO),
       sameAs: [profile.github, profile.linkedin],
       address: {
         '@type': 'PostalAddress',

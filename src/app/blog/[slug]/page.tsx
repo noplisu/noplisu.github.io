@@ -44,10 +44,6 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
       authors: [article.author],
       tags: article.tags,
     },
-    twitter: {
-      ...base.twitter,
-      card: article.image ? 'summary_large_image' : 'summary',
-    },
   };
 }
 

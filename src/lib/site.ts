@@ -4,7 +4,10 @@ export const SITE_URL = 'https://noplisu.com'
 export const SITE_TITLE = 'Grzegorz Lisowski | Senior Full-Stack & AI Engineer'
 export const SITE_DESCRIPTION =
   'Senior Full-Stack & AI Engineer—TypeScript, NestJS, Rails, Python, Go. AI pipelines, RAG, e-invoicing, and legacy modernization. Open to remote roles.'
-export const DEFAULT_IMAGE = '/glisowski.jpg'
+export const PROFILE_PHOTO = '/glisowski.jpg'
+// 1200×630 share card, used wherever a page has no image of its own.
+export const DEFAULT_IMAGE = '/og-image.jpg'
+const DEFAULT_IMAGE_ALT = 'Grzegorz Lisowski, Senior Full-Stack & AI Engineer'
 export const PERSON_ID = `${SITE_URL}/#person`
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString()
@@ -15,13 +18,17 @@ export function pageMetadata({
   path,
   title,
   description,
-  image = DEFAULT_IMAGE,
+  image,
 }: {
   path: string
   title: string
   description: string
   image?: string
 }): Metadata {
+  const images = image
+    ? [image]
+    : [{ url: DEFAULT_IMAGE, width: 1200, height: 630, alt: DEFAULT_IMAGE_ALT }]
+
   return {
     title,
     description,
@@ -38,13 +45,13 @@ export function pageMetadata({
       url: path,
       title,
       description,
-      images: [image],
+      images,
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: [image],
+      images,
     },
   }
 }

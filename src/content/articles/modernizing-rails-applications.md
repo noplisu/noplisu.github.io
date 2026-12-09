@@ -1,11 +1,11 @@
 ---
 title: "Modernizing a Legacy Rails Project"
-description: "A comprehensive guide to modernizing legacy Rails applications, covering frontend updates, backend improvements, and the complete transformation process."
-excerpt: "Learn how we transformed a legacy Rails application from outdated Ember 1.4 and CoffeeScript to modern React and ES6, improving performance and maintainability."
+description: "How we took a business-critical app from Rails 4.2 and Ruby 2.7 to Rails 7.1 and Ruby 3.2, swapped Hamlbars and CoffeeScript for Handlebars and ES6 with Decaffeinate, and cut dev boot time from ~10s to ~3s with Bootsnap."
+excerpt: "Learn how we transformed a legacy Rails application from outdated Ember 1.4 and CoffeeScript to modern a modern stack, improving performance and maintainability."
 author: "Grzegorz Lisowski"
 publishedAt: "2024-12-18T00:00:00.000Z"
 updatedAt: "2024-12-18T00:00:00.000Z"
-tags: ["Rails", "Modernization", "Frontend", "Backend", "React", "Ember", "CoffeeScript"]
+tags: ["Rails", "Modernization", "Frontend", "Backend", "Ember", "CoffeeScript"]
 category: "case-study"
 featured: false
 readingTime: 12
