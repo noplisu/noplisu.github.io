@@ -5,11 +5,13 @@ import PrintButton from '@/components/resume/print-button'
 import experience from '@/data/experience'
 import coreSkills from '@/data/core-skills'
 import { CV_PDF_PATH, profile } from '@/data/profile'
+import { pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/resume',
   title: `CV | ${profile.name} — ${profile.title}`,
   description: profile.summary,
-}
+})
 
 export default function ResumePage() {
   const role = experience[0]

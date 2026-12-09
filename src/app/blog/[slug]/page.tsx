@@ -1,8 +1,10 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArticleBySlug, getAllArticles } from '@/lib/markdown';
 import Link from 'next/link';
 import hljs from 'highlight.js';
 import Navbar from '@/components/navbar';
+import { pageMetadata } from '@/lib/site';
 
 interface ArticlePageProps {
   params: {
@@ -15,6 +17,37 @@ export async function generateStaticParams() {
   return articles.map((article) => ({
     slug: article.slug,
   }));
+}
+
+export function generateMetadata({ params }: ArticlePageProps): Metadata {
+  const article = getArticleBySlug(params.slug);
+  if (!article) return {};
+
+  const base = pageMetadata({
+    path: `/blog/${article.slug}`,
+    title: article.title,
+    description: article.description,
+    image: article.image,
+  });
+
+  return {
+    ...base,
+    title: `${article.title} | Grzegorz Lisowski`,
+    authors: [{ name: article.author }],
+    keywords: article.tags,
+    openGraph: {
+      ...base.openGraph,
+      type: 'article',
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt ?? article.publishedAt,
+      authors: [article.author],
+      tags: article.tags,
+    },
+    twitter: {
+      ...base.twitter,
+      card: article.image ? 'summary_large_image' : 'summary',
+    },
+  };
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {

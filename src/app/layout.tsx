@@ -2,12 +2,19 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site'
 
 const inter = Inter({ subsets: ['latin'] })
 
+// Site-wide only. Canonical, Open Graph and Twitter tags are set per page
+// (see pageMetadata) so subpages never inherit the home page's URL.
 export const metadata: Metadata = {
-  title: 'Grzegorz Lisowski | Senior Full-Stack & AI Engineer',
-  description: 'Senior Full-Stack & AI Engineer—TypeScript, NestJS, Rails, Python, Go. AI pipelines, RAG, e-invoicing, and legacy modernization. Open to remote roles.',
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  verification: {
+    google: 'EuA5Nuw0rHLwPHet-x4zb3HTKZ4o-kMQUJvSANgUpvQ',
+  },
 }
 
 export default function RootLayout({
@@ -33,18 +40,7 @@ export default function RootLayout({
             `,
           }}
         />
-        <meta name="google-site-verification" content="EuA5Nuw0rHLwPHet-x4zb3HTKZ4o-kMQUJvSANgUpvQ" />
-        <meta property="og:title" content="Grzegorz Lisowski | Senior Full-Stack & AI Engineer" />
-        <meta property="og:description" content="Senior Full-Stack & AI Engineer—TypeScript, NestJS, Rails, Python, Go. AI pipelines, RAG, e-invoicing, and legacy modernization. Open to remote roles." />
-        <meta property="og:image" content="https://noplisu.github.io/glisowski.jpg" />
-        <meta property="og:url" content="https://noplisu.github.io" />
-        <meta property="og:locale" content="en_US" />
-        <meta name="twitter:title" content="Grzegorz Lisowski | Senior Full-Stack & AI Engineer" />
-        <meta name="twitter:description" content="Senior Full-Stack & AI Engineer—TypeScript, NestJS, Rails, Python, Go. AI pipelines, RAG, e-invoicing, and legacy modernization. Open to remote roles." />
-        <meta name="twitter:url" content="https://noplisu.github.io/glisowski.jpg" />
-        <meta name="twitter:card" content="summary" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
-        <link rel="canonical" href="https://noplisu.com" />
       </head>
       <body className={inter.className}>
         <ThemeProvider>{children}</ThemeProvider>
