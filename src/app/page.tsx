@@ -1,5 +1,15 @@
 import type { Metadata } from 'next'
-import { pageMetadata, SITE_DESCRIPTION, SITE_TITLE } from '@/lib/site'
+import JsonLd from '@/components/json-ld'
+import profile from '@/data/profile'
+import {
+  absoluteUrl,
+  DEFAULT_IMAGE,
+  pageMetadata,
+  PERSON_ID,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from '@/lib/site'
 import Hero from '@/components/hero'
 import Navbar from '@/components/navbar'
 import Experience from '@/components/experience'
@@ -14,9 +24,50 @@ export const metadata: Metadata = pageMetadata({
   description: SITE_DESCRIPTION,
 })
 
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: profile.name,
+      jobTitle: profile.title,
+      description: profile.summary,
+      url: SITE_URL,
+      image: absoluteUrl(DEFAULT_IMAGE),
+      sameAs: [profile.github, profile.linkedin],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Zabrze',
+        addressCountry: 'PL',
+      },
+      knowsAbout: [
+        'TypeScript',
+        'NestJS',
+        'Ruby on Rails',
+        'Python',
+        'Go',
+        'Retrieval-augmented generation',
+        'Semantic search',
+        'Legacy modernization',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: profile.name,
+      description: SITE_DESCRIPTION,
+      inLanguage: 'en',
+      publisher: { '@id': PERSON_ID },
+    },
+  ],
+}
+
 export default function Home() {
   return (
     <>
+      <JsonLd data={structuredData} />
       <Navbar />
       <Hero />
       <Experience />

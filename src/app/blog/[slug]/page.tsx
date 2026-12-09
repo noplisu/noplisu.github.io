@@ -4,7 +4,8 @@ import { getArticleBySlug, getAllArticles } from '@/lib/markdown';
 import Link from 'next/link';
 import hljs from 'highlight.js';
 import Navbar from '@/components/navbar';
-import { pageMetadata } from '@/lib/site';
+import JsonLd from '@/components/json-ld';
+import { absoluteUrl, pageMetadata, PERSON_ID, SITE_URL } from '@/lib/site';
 
 interface ArticlePageProps {
   params: {
@@ -56,6 +57,33 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   if (!article) {
     notFound();
   }
+
+  const url = absoluteUrl(`/blog/${article.slug}`);
+  const updatedAt = article.updatedAt ?? article.publishedAt;
+  const wasUpdated = updatedAt.slice(0, 10) !== article.publishedAt.slice(0, 10);
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    mainEntityOfPage: url,
+    url,
+    headline: article.title,
+    description: article.description,
+    image: article.image ? absoluteUrl(article.image) : undefined,
+    datePublished: article.publishedAt,
+    dateModified: updatedAt,
+    author: {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: article.author,
+      url: SITE_URL,
+    },
+    publisher: { '@id': PERSON_ID },
+    keywords: article.tags.join(', '),
+    articleSection: article.category,
+    inLanguage: 'en',
+  };
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -212,6 +240,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-900 to-white dark:to-gray-800">
+      <JsonLd data={structuredData} />
       <Navbar />
 
       {/* Article Header */}
@@ -247,7 +276,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
               </svg>
-              <span>{formatDate(article.publishedAt)}</span>
+              <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+              {wasUpdated && (
+                <span>
+                  {' '}· Updated <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
+                </span>
+              )}
             </div>
             <div className="flex items-center space-x-1">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
