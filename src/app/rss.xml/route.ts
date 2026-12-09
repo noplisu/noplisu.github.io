@@ -14,7 +14,12 @@ const escapeXml = (value: string) =>
 
 export function GET() {
   const articles = getAllArticles()
-  const lastBuild = articles[0]?.updatedAt ?? articles[0]?.publishedAt
+  // Newest publish or update date across all articles, so an edit to an older
+  // article also moves the feed's lastBuildDate.
+  const lastBuild = articles
+    .map((article) => article.updatedAt ?? article.publishedAt)
+    .sort()
+    .at(-1)
 
   const items = articles
     .map((article) => {

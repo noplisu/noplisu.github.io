@@ -10,6 +10,9 @@ category: "case-study"
 featured: true
 readingTime: 9
 slug: "implementing-semantic-search-in-bookmantic"
+series: "From semantic search to agentic RAG"
+seriesPart: 1
+repo: "https://github.com/noplisu/bookmantic"
 image: "/articles/semantic-search/card.webp"
 ---
 

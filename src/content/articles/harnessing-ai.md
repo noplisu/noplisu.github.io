@@ -10,20 +10,23 @@ category: "case-study"
 featured: true
 readingTime: 11
 slug: "harnessing-ai"
+series: "From semantic search to agentic RAG"
+seriesPart: 2
+repo: "https://github.com/noplisu/fractal-engine"
 image: "/articles/harnessing-ai/card.webp"
 ---
 
-## Introduction: Harnessing the power of AI
+## Introduction: The harness around the model
 
 ![Code editor on a laptop](/articles/harnessing-ai/card.webp)
 
-Chatbots answer questions. Coding agents *do work*: they search a repo, read files, edit them, run commands, and keep going until the task is done. The difference is not a smarter model alone—it is the **harness** around the model: the loop, the tools, the prompts, and the limits.
+Chatbots answer questions. Coding agents search a repo, read files, edit them, run commands, and keep going until the task is done. Most of that difference comes from the **harness** around the model: the loop, the tools, the prompts, and the limits.
 
-I wanted that loop in something I could read end to end. Not a black-box IDE plugin, not a framework with ten layers of abstraction—just a small CLI that talks to an LLM, exposes a few filesystem tools, and iterates until the model returns a final answer.
+I wanted that loop in something I could read end to end: a small CLI that talks to an LLM, exposes a few filesystem tools, and iterates until the model returns a final answer.
 
 That project is [Fractal Engine](https://github.com/noplisu/fractal-engine): a minimal coding assistant in Python, powered by OpenRouter, packaged so you can run one prompt or drop into an interactive REPL.
 
-This case study walks through the pieces: what an agent actually needs, how tools are defined and called, where guardrails matter, and what building your own teaches you that using someone else’s agent never will.
+This case study walks through the pieces: what an agent needs, how tools are defined and called, where guardrails matter, and what building one teaches you.
 
 ---
 
@@ -35,7 +38,7 @@ Strip away branding and a coding agent is four moving parts:
 
 1. **A model client** — Fractal uses the OpenAI-compatible SDK pointed at [OpenRouter](https://openrouter.ai/), so you can swap models with an env var (`FRACTAL_MODEL`) without rewriting the loop.
 2. **A conversation** — a list of messages: system prompt, user turns, assistant turns, and tool results. That list *is* the agent’s memory for the session.
-3. **An agent loop** — call the model; if it returns tool calls, execute them, append results, call again; if it returns plain text, stop.
+3. **An agent loop** — the code that calls the model, runs the tools it asks for, and decides when to stop. It gets its own section below.
 4. **Tools** — small, typed functions the model can invoke: Grep, Glob, Read, Write, StrReplace, Bash, and so on.
 
 The entry point is thin: parse flags (`-p` for a single prompt, `-i` for interactive), resolve `--cwd`, build the initial system message, and hand off to the loop.
@@ -55,7 +58,7 @@ if args.prompt:
     )
 ```
 
-Interactive mode reuses the same loop. Each user line becomes another message; `/clear` resets to the system prompt. The interesting logic is not in `main.py`—it is in how the loop and tools cooperate.
+Interactive mode reuses the same loop. Each user line becomes another message; `/clear` resets to the system prompt.
 
 ---
 
@@ -106,7 +109,7 @@ Tool output is truncated (`MAX_TOOL_OUTPUT`) so one noisy `find` or `cat` cannot
 
 ## AI tool calling
 
-The agent loop is the harness. Pseudocode is almost the whole design:
+This is the loop from the component list. In pseudocode it is almost the whole design:
 
 ```text
 for turn in 1..max_iterations:
@@ -183,7 +186,7 @@ A single assistant turn can request several tools at once. Fractal executes them
 
 ### Wiring it in the loop
 
-In Fractal that lives in `run_agent_loop`. The model is called with `tools=openai_tool_specs()`. When `message.tool_calls` is empty, the content is the answer. Otherwise each call is executed and appended with the matching `tool_call_id` so the next completion sees what happened.
+In Fractal the pseudocode becomes `run_agent_loop`, which calls the model with `tools=openai_tool_specs()`:
 
 ```python
 message = chat.choices[0].message
@@ -203,21 +206,17 @@ for tool_call in message.tool_calls:
     )
 ```
 
-That is the whole contract: the model proposes work; the harness performs it and writes the evidence back into `messages`; the model either proposes more work or stops with a final `content` string.
-
 A few details matter in practice:
 
 - **Max iterations** (default 25) stop runaway loops when the model keeps grepping forever.
 - **Verbose mode** logs turns and tool names to stderr; otherwise a spinner shows “Thinking” / “Running Grep…”.
 - **API failures** (402 credits, 429 rate limits, connection errors) return a clear status instead of leaving a half-broken history in interactive mode—the failed user turn can be dropped so a retry does not duplicate context.
 
-Tool calling is where “chat” becomes “agent.” Without it, you have autocomplete with opinions. With it, the model can inspect reality before changing it.
-
 ---
 
 ## Guardrails
 
-A harness without limits is a liability. Fractal keeps guardrails light but deliberate:
+Fractal keeps guardrails light but deliberate:
 
 **Prompt policy.** The system prompt names the working directory, prefers StrReplace over wholesale rewrites, prefers Grep/Glob/ListDir over Bash for discovery, asks for minimal diffs, and forbids destructive commands (`rm -rf`, `git push --force`) unless the user explicitly asks.
 
@@ -233,7 +232,7 @@ None of this replaces a sandboxed environment for untrusted prompts. It does mak
 
 ---
 
-## The Results: Own AI agent
+## The Results: A working CLI agent
 
 What you get after wiring those pieces is a usable CLI:
 
@@ -243,7 +242,7 @@ What you get after wiring those pieces is a usable CLI:
 ./run.sh -p "summarize app/main.py" -i
 ```
 
-That is enough to explore a repo, apply small patches, scaffold files, and run tests—the same *shape* of workflow larger products advertise, in a codebase you can finish reading in an afternoon.
+That is enough to explore a repo, apply small patches, scaffold files, and run tests, in a codebase you can finish reading in an afternoon.
 
 Owning the harness means you can:
 
@@ -252,13 +251,13 @@ Owning the harness means you can:
 - Point at a different OpenRouter model when price or quality shifts.
 - Teach yourself, by reading `agent.py` and `tools/`, what every commercial agent is doing under the UI.
 
-Fractal is intentionally small. That is the point. The value is not feature parity with Cursor or Claude Code—it is a clear mental model of the loop those products wrap in product surface.
+Fractal is intentionally small. It does not try to match Cursor or Claude Code; it shows the loop those products are built around.
 
 ---
 
 ## Lessons Learned
 
-**The loop is the product.** Fancy tool lists do not help if iteration limits, history handling, and error paths are wrong. Get `run_agent_loop` solid before adding the twentieth tool.
+**Get the loop right first.** A long tool list does not help if iteration limits, history handling, and error paths are wrong. Get `run_agent_loop` solid before adding the twentieth tool.
 
 **Schema and description are UX for the model.** Vague tool descriptions produce vague calls. Precise parameters and “prefer X over Y” hints in both the schema and the system prompt reduce flailing.
 
@@ -274,8 +273,8 @@ Fractal is intentionally small. That is the point. The value is not feature pari
 
 ## Conclusion
 
-An AI coding harness is less mysterious than the marketing suggests: a model, a message list, a loop, and a handful of tools with guardrails. [Fractal Engine](https://github.com/noplisu/fractal-engine) is my version of that stack—minimal on purpose, so the mechanics stay visible.
+An AI coding harness is a model, a message list, a loop, and a handful of tools with guardrails. [Fractal Engine](https://github.com/noplisu/fractal-engine) is my version of that stack, minimal on purpose so the mechanics stay visible.
 
 If you only ever use someone else’s agent, you ship faster. If you build one once, you understand what you are relying on: which failures are the model’s, which are the harness’s, and where a single better tool or a clearer prompt buys more than jumping to a larger model.
 
-Clone it, point it at a repo you know, watch the tool calls with `-v`, then add one tool of your own. That is the shortest path from “AI can code” as a slogan to “I know how the agent actually works.”
+Clone it, point it at a repo you know, watch the tool calls with `-v`, then add one tool of your own.

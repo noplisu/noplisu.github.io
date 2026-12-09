@@ -15,6 +15,9 @@ export interface ArticleMetadata {
   readingTime: number;
   slug: string;
   image?: string;
+  series?: string;
+  seriesPart?: number;
+  repo?: string;
 }
 
 export interface Article extends ArticleMetadata {
@@ -61,6 +64,32 @@ export function getArticleBySlug(slug: string): Article | null {
     console.error(`Error reading article ${slug}:`, error);
     return null;
   }
+}
+
+export interface SeriesContext {
+  title: string;
+  part: number;
+  total: number;
+  prev: Article | null;
+  next: Article | null;
+}
+
+export function getSeriesContext(article: Article): SeriesContext | null {
+  if (!article.series) return null;
+
+  const parts = getAllArticles()
+    .filter((a) => a.series === article.series)
+    .sort((a, b) => (a.seriesPart ?? 0) - (b.seriesPart ?? 0));
+  const index = parts.findIndex((a) => a.slug === article.slug);
+  if (index === -1) return null;
+
+  return {
+    title: article.series,
+    part: index + 1,
+    total: parts.length,
+    prev: parts[index - 1] ?? null,
+    next: parts[index + 1] ?? null,
+  };
 }
 
 export function getFeaturedArticles(): Article[] {

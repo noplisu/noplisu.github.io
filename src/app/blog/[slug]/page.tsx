@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getArticleBySlug, getAllArticles } from '@/lib/markdown';
+import { getArticleBySlug, getAllArticles, getSeriesContext } from '@/lib/markdown';
+import SeriesNav from '@/components/blog/series-nav';
+import profile from '@/data/profile';
 import Link from 'next/link';
 import hljs from 'highlight.js';
 import Navbar from '@/components/navbar';
@@ -49,10 +51,16 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const article = getArticleBySlug(params.slug);
-  
+
   if (!article) {
     notFound();
   }
+
+  const series = getSeriesContext(article);
+  // Series parts point to the next part; standalone articles to the newest other article.
+  const readNext = series
+    ? series.next
+    : getAllArticles().find((a) => a.slug !== article.slug) ?? null;
 
   const url = absoluteUrl(`/blog/${article.slug}`);
   const updatedAt = article.updatedAt ?? article.publishedAt;
@@ -300,42 +308,65 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           ))}
         </div>
 
+        {series && <SeriesNav series={series} />}
+
         {/* Article Content */}
         <article className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft dark:shadow-hard p-8 lg:p-12 border border-gray-100 dark:border-gray-700">
-          <div 
+          <div
             className="markdown-content prose prose-lg max-w-none dark:prose-invert prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-headings:font-bold prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-relaxed prose-a:text-primary-600 dark:prose-a:text-red-500 prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 dark:prose-strong:text-gray-100 prose-code:text-gray-800 dark:prose-code:text-gray-200 prose-code:bg-gray-100 dark:prose-code:bg-gray-700 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-pre:bg-gray-900 dark:prose-pre:bg-gray-950 prose-pre:text-gray-100 dark:prose-pre:text-gray-200 prose-li:text-gray-700 dark:prose-li:text-gray-300 prose-hr:border-gray-300 dark:prose-hr:border-gray-700"
-            dangerouslySetInnerHTML={{ 
+            dangerouslySetInnerHTML={{
               __html: markdownToHtml(article.content)
             }}
           />
         </article>
 
-        {/* Author Bio */}
+        {series && <SeriesNav series={series} />}
+
+        {/* Author Bio: points to the code and the next article */}
         <div className="mt-16 bg-gradient-to-r from-primary-50 dark:from-gray-800 to-blue-50 dark:to-gray-800 rounded-2xl p-8 border border-gray-100 dark:border-gray-700">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6">
-            <div className="w-20 h-20 bg-gradient-primary dark:bg-gradient-primary-dark rounded-full flex items-center justify-center shadow-soft dark:shadow-glow-red">
-              <span className="text-white font-bold text-2xl">GL</span>
+          <div className="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6">
+            <div className="w-16 h-16 shrink-0 bg-gradient-primary dark:bg-gradient-primary-dark rounded-full flex items-center justify-center shadow-soft dark:shadow-glow-red">
+              <span className="text-white font-bold text-xl">GL</span>
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">{article.author}</h3>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                Full-stack engineer with over a decade of experience shipping products end to end. From
-                immersive AR/VR experiences to search, RAG, and agent tooling, plus the DevOps to keep
-                them running in production.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-primary-100 dark:bg-red-900/30 text-primary-800 dark:text-red-300 text-sm rounded-full font-medium">Full-Stack</span>
-                <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 text-sm rounded-full font-medium">AR/VR</span>
-                <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-sm rounded-full font-medium">AI Engineering</span>
-                <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 text-sm rounded-full font-medium">DevOps</span>
-              </div>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-1">{article.author}</h3>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{profile.title}</p>
+              <ul className="space-y-2 text-gray-700 dark:text-gray-300">
+                {article.repo && (
+                  <li>
+                    <span className="font-semibold">Code: </span>
+                    <a
+                      href={article.repo}
+                      className="text-primary-600 dark:text-red-500 hover:underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {article.repo.replace(/^https:\/\//, '')}
+                    </a>
+                  </li>
+                )}
+                {readNext && (
+                  <li>
+                    <span className="font-semibold">Read next: </span>
+                    <Link href={`/blog/${readNext.slug}`} className="text-primary-600 dark:text-red-500 hover:underline">
+                      {readNext.title}
+                    </Link>
+                  </li>
+                )}
+                <li>
+                  <span className="font-semibold">Subscribe: </span>
+                  <a href="/rss.xml" className="text-primary-600 dark:text-red-500 hover:underline">
+                    RSS feed with new articles
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
 
         {/* Back to Blog */}
         <div className="mt-12 text-center">
-          <Link 
+          <Link
             href="/#blog"
             className="inline-flex items-center px-8 py-4 bg-gradient-primary dark:bg-gradient-primary-dark text-white font-semibold rounded-full shadow-soft dark:shadow-glow-red hover:shadow-glow dark:hover:shadow-glow-red-dark transform hover:-translate-y-1 transition-all duration-300"
           >

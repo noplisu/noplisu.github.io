@@ -10,6 +10,9 @@ category: "case-study"
 featured: true
 readingTime: 10
 slug: "agentic-rag"
+series: "From semantic search to agentic RAG"
+seriesPart: 4
+repo: "https://github.com/noplisu/fractal-engine"
 image: "/articles/agentic-rag/card.webp"
 ---
 
@@ -21,11 +24,9 @@ image: "/articles/agentic-rag/card.webp"
 
 It is the wrong shape the moment the first retrieve misses. A vague prompt, a comparison that lives in two chapters, a citation the model formats badly. None of those get a second look. The function has already returned.
 
-[Fractal Engine](/blog/harnessing-ai) is the other half of the series: a coding-agent harness. Call the model; if it returns tool calls, run them, append results, call again. The model already decides when to Grep, when to Read, when to stop.
+[Fractal Engine](/blog/harnessing-ai) is the coding-agent harness from earlier in this series. Its model already decides when to Grep, when to Read, and when to stop.
 
-The obvious next step, which the micro-rag conclusion already named, is to make retrieval a tool in that loop. Not a second chatbot nested inside a function. Not a merge of two git histories into “a new product.” Three tools on the agent, the same index logic behind them, and a store that belongs to Fractal. Not to the demo corpus.
-
-That is what “agentic” adds here: **the model decides when to retrieve.**
+The next step, named at the end of the micro-rag article, is to make retrieval a tool in that loop: three tools on the agent, the same index logic behind them, and a store that belongs to Fractal rather than to the demo corpus. Then **the model decides when to retrieve.**
 
 ---
 
@@ -39,23 +40,11 @@ micro-rag’s CLI is still the one-shot path. Embed the question, search, comple
 question → embed → top-k chunks → generate → check_grounding
 ```
 
-Fractal’s loop did not change. It already looks like this:
+Fractal’s loop, described in [the harness article](/blog/harnessing-ai), did not change. The only new fact is which names appear in `tool_calls`. After the wiring, a literary question can spend turns on `Index`, then `Retrieve`, then `Retrieve` again with a tighter query, then `CheckGrounding` on a draft, then a final `content` string. Same `run_agent_loop`, same OpenRouter chat client.
 
-```text
-for turn in 1..max_iterations:
-    response = model(messages, tools)
-    if no tool_calls:
-        return final text
-    for each tool_call:
-        result = execute(tool_call)
-        append role=tool
-```
+Raising *k* to 20 in naive RAG and calling it agentic is the failure mode I wanted to avoid. More context is not a loop. A loop lets the model **observe** that the first results were wrong and search again.
 
-The only new fact is which names appear in `tool_calls`. After the wiring, a literary question can spend turns on `Index`, then `Retrieve`, then `Retrieve` again with a tighter query, then `CheckGrounding` on a draft, then a final `content` string. Same `run_agent_loop`. Same OpenRouter chat client. Retrieval is no longer a pipeline you invoke; it is a capability the model can spend a turn on.
-
-Stuffing *k*=20 into naive RAG and calling it agentic is the failure mode I wanted to avoid. More context is not a loop. A loop is the chance to **observe** that the first shelf was wrong and walk to another one.
-
-Verbose mode is the figure that matters. Fractal already logs `→ Retrieve` on stderr with `-v`. Those traces are how you show agency. A nicer final paragraph is not.
+To see that happen, use verbose mode: with `-v`, Fractal logs each `→ Retrieve` on stderr. Those traces show whether the model actually retrieved again; a nicer final paragraph does not.
 
 ---
 
@@ -96,9 +85,7 @@ Chat stays on OpenRouter. Query and document embeddings stay `text-embedding-3-s
 
 ## Wiring it without merging products
 
-I almost started a third repo. That would have reimplemented the loop and the index to get a new README. The missing piece was a tool, not a company.
-
-Fractal lists a normal dependency and pins the source to the GitHub repo:
+I almost started a third repo, which would have reimplemented the loop and the index. Neither needed reimplementing; only the tools were missing. Fractal lists a normal dependency and pins the source to the GitHub repo:
 
 ```toml
 # fractal-engine/pyproject.toml
@@ -116,7 +103,7 @@ Until the agent indexes documents, Retrieve fails with a clear error rather than
 
 ## Guardrails
 
-A harness without limits is a liability. The RAG tools inherit that, and add a few of their own.
+The RAG tools inherit Fractal’s guardrails and add a few of their own.
 
 **Prompt policy.** The system prompt now says: for a document corpus, Index if needed, Retrieve before claiming facts, cite with the labels from the excerpts, CheckGrounding before the final answer. If excerpts are thin, retrieve again or refuse. Prefer Retrieve for meaning; use Grep or Read to verify a quote in the source file.
 
@@ -140,13 +127,13 @@ Three shapes from that article are the right tests for the loop.
 
 **Clean win, still a win.** *Why does Elizabeth refuse Mr Collins?* Naive RAG already hits Chapter XIX and cites it. Agentic RAG should Index (if the store is empty), Retrieve, maybe CheckGrounding, and stop. Extra turns here are waste, not intelligence. The prompt’s turn budget still matters.
 
-**Wrong first query.** A thematic prompt that under-ranks the answering chapter is where the loop earns its keep. The first `Retrieve` comes back thin; the model can rewrite the query proper names, a heading, a tighter paraphrase and retrieve again. Naive RAG cannot do that unless *you* resubmit. Verbose logs should show two `→ Retrieve` lines with different `query` arguments, not a larger *k*.
+**Wrong first query.** A thematic prompt that under-ranks the answering chapter is where the loop earns its keep. The first `Retrieve` comes back thin; the model can rewrite the query (proper names, a heading, a tighter paraphrase) and retrieve again. Naive RAG cannot do that unless *you* resubmit. Verbose logs should show two `→ Retrieve` lines with different `query` arguments, not a larger *k*.
 
 **Grounding fail → retry.** The semicolon mash-up is still possible. CheckGrounding returns unmatched citations. The agent can Retrieve the missing locator, Read the Gutenberg file around that chapter, or admit the corpus is insufficient. The check runs on the draft **before** the user-facing answer, which the one-shot CLI could only do after printing.
 
 Hybrid search is the quiet win. Cosine finds “scenes about wounded pride.” Grep finds `Mr Collins`. Read confirms the quote is actually on the page. The previous pieces treated lexical and semantic search as separate products (Bookmantic’s next step; micro-rag’s brute-force matrix). In Fractal they are just two tools on the same message list.
 
-I did not merge the repos. Fractal gained three tools. micro-rag gained a library facade. The naive CLI still answers one question with one retrieve. That contrast is the article: same chunks, different control flow.
+Fractal gained three tools and micro-rag gained a library facade. The naive CLI still answers one question with one retrieve: same chunks, different control flow.
 
 ```bash
 ./run.sh -v -p "Index ../micro-rag/data/books then: why does Elizabeth refuse Mr Collins? Cite sources and check grounding."
@@ -158,17 +145,15 @@ After a successful Index, `{cwd}/.fractal/rag/` should contain `embeddings.npy` 
 
 ## Lessons Learned
 
-**Keep Retrieve dumb.** Returning excerpts is the whole point of agency. A tool that answers the question hides the loop you are trying to teach and makes grounding a story you tell about a call you cannot inspect.
+**Keep Retrieve dumb.** A tool that answers the question itself hides the loop and makes grounding impossible to inspect.
 
 **Logic is shared; storage is not.** A library that defaults to the demo corpus will eventually write the agent’s index on top of the article’s. Pass paths. Let each app own its files.
 
-**The loop is still the product.** Adding RAG did not require a new agent framework. It required `ALL_TOOLS` to grow by three and the system prompt to say when to use them. That is the same lesson as [harnessing the coding agent](/blog/harnessing-ai): get `run_agent_loop` solid before inventing a fourth abstraction.
+**RAG did not need a new framework.** It needed `ALL_TOOLS` to grow by three and the system prompt to say when to use them, not a third repo copying the loop and the index.
 
-**Schema is UX for the model.** “Does not generate an answer” on Retrieve, “Retrieve first” on CheckGrounding, and “no index; use Index” as an error string stop the model from calling the pipeline in the wrong order. Vague tools produce vague traces.
+**Tool descriptions set the order.** “Does not generate an answer” on Retrieve, “Retrieve first” on CheckGrounding, and “no index; use Index” as an error string stop the model from calling the pipeline in the wrong order.
 
 **Hybrid beats a larger *k*.** Semantic search and regex search fail in different ways. An agent that can do both does not need you to pick a winner in advance.
-
-**Do not start a new product to compose two small ones.** A third README that copies the loop and the index would have been slower and less honest. Composition is the story.
 
 ---
 
@@ -177,5 +162,3 @@ After a successful Index, `{cwd}/.fractal/rag/` should contain `embeddings.npy` 
 Retrieval from Bookmantic, grounded generation from micro-rag, and Fractal’s tool loop are now one workflow you can read in an afternoon. The naive path is still there: embed, search, complete, check. The agentic path is the same index, called when the model chooses, with Grep and Read as the verification step.
 
 Clone [Fractal Engine](https://github.com/noplisu/fractal-engine) next to [micro-rag](https://github.com/noplisu/micro-rag), `uv sync`, export OpenRouter for chat and OpenAI for embeddings, and run a question you know the books can answer. Watch `-v` for `→ Index` / `→ Retrieve` / `→ CheckGrounding`. Then ask one the first retrieve will miss, and see whether the model spends a turn on a better query instead of bluffing.
-
-That is the shortest path from “agentic RAG” as a slogan to a harness you can measure the same standard this series has used since keyword search stopped being enough.

@@ -10,6 +10,9 @@ category: "case-study"
 featured: true
 readingTime: 10
 slug: "micro-rag"
+series: "From semantic search to agentic RAG"
+seriesPart: 3
+repo: "https://github.com/noplisu/micro-rag"
 image: "/articles/micro-rag/card.webp"
 ---
 
