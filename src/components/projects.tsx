@@ -31,7 +31,7 @@ export default function Projects() {
             Selected Work
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Production platforms, open-source compliance tooling, and AI products—default view shows the strongest hiring signals
+            Production platforms, open-source compliance tooling, and AI products-default view shows the strongest hiring signals
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function Projects() {
                   : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-gray-700 hover:text-primary-600 dark:hover:text-red-500 shadow-soft'
               }`}
             >
-              {showFeaturedOnly ? 'Showing featured — view all' : 'Show featured only'}
+              {showFeaturedOnly ? 'Showing featured - view all' : 'Show featured only'}
             </button>
           </div>
         </div>

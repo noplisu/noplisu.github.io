@@ -23,7 +23,7 @@ const projects: Project[] = [
     id: 'fractal-engine',
     title: 'Fractal Engine',
     description: 'Minimal CLI coding assistant with LLM tool calling for exploring and editing codebases',
-    longDescription: 'Built a lightweight agentic coding assistant in Python that runs an LLM tool-calling loop—grep, glob, read, write, patch files, and run shell commands—via OpenRouter. Supports single-shot prompts and an interactive REPL, with a pluggable tool registry and modular architecture for easy extension.',
+    longDescription: 'Built a lightweight agentic coding assistant in Python that runs an LLM tool-calling loop-grep, glob, read, write, patch files, and run shell commands-via OpenRouter. Supports single-shot prompts and an interactive REPL, with a pluggable tool registry and modular architecture for easy extension.',
     image: '/fractalsoft.svg',
     technologies: ['Python', 'LLM', 'OpenRouter', 'Tool Calling', 'CLI', 'uv'],
     category: 'open-source',
@@ -35,7 +35,7 @@ const projects: Project[] = [
     challenges: [
       'Multi-turn agent loop with tool execution, conversation history, and iteration limits',
       'Reliable file-editing tools for large writes, exact replacements, and JSON argument escaping',
-      'OpenRouter API constraints—token budgets, rate limits, and free-tier model availability'
+      'OpenRouter API constraints-token budgets, rate limits, and free-tier model availability'
     ],
     status: 'in-progress'
   },
@@ -52,7 +52,7 @@ const projects: Project[] = [
       github: 'https://github.com/noplisu/bookmantic',
       live: 'https://bookmantic.com'
     },
-    impact: 'Lets readers discover books by intent and mood—queries like "hopeful sci-fi" or "startup biography" surface semantically relevant titles from ~45,000 indexed books, with similar-book recommendations for deeper exploration',
+    impact: 'Lets readers discover books by intent and mood-queries like "hopeful sci-fi" or "startup biography" surface semantically relevant titles from ~45,000 indexed books, with similar-book recommendations for deeper exploration',
     challenges: [
       'Building a quality catalog from Open Library dumps with curated classics, genre quotas, and validation filters',
       'Generating and serving vector embeddings at scale with Sidekiq, pgvector HNSW indexes, and OpenAI rate limits',

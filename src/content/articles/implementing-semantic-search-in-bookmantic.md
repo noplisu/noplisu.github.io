@@ -1,7 +1,7 @@
 ---
 title: "Beyond Keywords: Implementing Semantic Search in Bookmantic"
 description: "How I built Bookmantic, a Rails 8 book discovery API that finds titles by intent using OpenAI embeddings, PostgreSQL pgvector, and a curated ~45k catalog from Open Library."
-excerpt: "Keyword search fails when readers describe a mood instead of a title. Here is how Bookmantic turns natural-language queries into vector neighbors—and what it took to make the catalog worth searching."
+excerpt: "Keyword search fails when readers describe a mood instead of a title. Here is how Bookmantic turns natural-language queries into vector neighbors-and what it took to make the catalog worth searching."
 author: "Grzegorz Lisowski"
 publishedAt: "2026-08-17T00:00:00.000Z"
 updatedAt: "2026-08-17T00:00:00.000Z"
@@ -143,7 +143,7 @@ books = Book
   .limit(5)
 ```
 
-That split is the whole product loop: describe a mood to enter the catalog, then walk sideways through neighbors. The Rails side of Bookmantic is small on purpose. Most of the work is elsewhere—in the data.
+That split is the whole product loop: describe a mood to enter the catalog, then walk sideways through neighbors. The Rails side of Bookmantic is small on purpose. Most of the work is elsewhere-in the data.
 
 ---
 
@@ -178,13 +178,13 @@ Once the catalog is embedded, queries start to behave like conversation instead 
 
 A chip on the homepage turns **“hopeful sci-fi”** into *hopeful science fiction about friendship and discovery*. Keyword search would hunt for those tokens. Neighbor search returned:
 
-1. **The Companions** — planets named Jungle, Stone, and Moss; companionship is the plot, not a synonym stuffed into the blurb.
-2. **The incredible tide** — a boy on a rocky island after a holocaust; survival with an undercurrent of rebuilding.
-3. **To Be Taught, If Fortunate** — somaforming and exoplanets; the optimism lives in the science, not the title.
+1. **The Companions** - planets named Jungle, Stone, and Moss; companionship is the plot, not a synonym stuffed into the blurb.
+2. **The incredible tide** - a boy on a rocky island after a holocaust; survival with an undercurrent of rebuilding.
+3. **To Be Taught, If Fortunate** - somaforming and exoplanets; the optimism lives in the science, not the title.
 
 None of those titles contain “hopeful” or “sci-fi.” Cosine distance sat around 0.45–0.48. That is close enough to be the same shelf, far enough that a five-word prompt is still a thin document compared with a stored blurb.
 
-The **Startup biography** chip expands to *biography of a technology founder building a company* and lands on *Founders at Work*, *Becoming Steve Jobs*, and *Anything You Want*—none of which need the word startup in the blurb. Type only **“startup biography”** and you still get founder stories, plus *LinkedIn Profile Optimization for Dummies*: career-adjacent, not a life. A longer prompt is a better document. Semantic recall gives you the shelf; prompt length decides how much junk sits next to it.
+The **Startup biography** chip expands to *biography of a technology founder building a company* and lands on *Founders at Work*, *Becoming Steve Jobs*, and *Anything You Want*-none of which need the word startup in the blurb. Type only **“startup biography”** and you still get founder stories, plus *LinkedIn Profile Optimization for Dummies*: career-adjacent, not a life. A longer prompt is a better document. Semantic recall gives you the shelf; prompt length decides how much junk sits next to it.
 
 Similar-book pages are the second test. Clicking through from a hit should feel like a shelf, not a random sample. Because that path uses the stored vector, it is also cheap: no extra embedding call, just HNSW over ~45k rows.
 
@@ -192,7 +192,7 @@ Similar-book pages are the second test. Clicking through from a hit should feel 
 
 From *The Companions* the neighbors are other planetary-adventure novels: *Omnivore*, *Snare*, *The howling stones*, *Ally*, *The skinner*. Distances there are tighter (about 0.32–0.35) than query-to-book. A stored book vector is a richer document than a short prompt, so sideways walks are usually cleaner than the first search.
 
-Distance is exposed in the JSON as `cosine_distance` and `cosine_similarity`. Lower distance is closer. I do not show raw scores in the UI as a ranking explanation—readers do not think in cosine—but they are useful when tuning what “close enough” means.
+Distance is exposed in the JSON as `cosine_distance` and `cosine_similarity`. Lower distance is closer. I do not show raw scores in the UI as a ranking explanation-readers do not think in cosine-but they are useful when tuning what “close enough” means.
 
 The instructive miss is an identifier. Searching the ISBN `9780141439518` (a Penguin *Pride and Prejudice*) returns unrelated nonfiction at distance ~0.60: noise, not a near miss. The one-letter query “a” is the same shape. Type the title *pride and prejudice* and the book comes back, because that string lives in the description. Semantic search is strong at *vibe* and weak at *exact lookup*. That is the next design constraint, not a reason to throw vectors away.
 

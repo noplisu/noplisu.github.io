@@ -18,13 +18,6 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-0">
         <div className="text-center">
-          <div className="mb-6 animate-fade-in-up">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 border border-green-200 dark:border-green-800">
-              <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" aria-hidden />
-              Open to full-time remote roles
-            </span>
-          </div>
-
           <div className="mb-8 animate-fade-in-up">
             <div className="relative inline-block">
               <div className="absolute inset-0 bg-gradient-primary dark:bg-gradient-primary-dark rounded-full animate-pulse-slow"></div>
@@ -54,7 +47,7 @@ export default function Hero() {
 
           <div className="mb-8 animate-fade-in-up" style={{animationDelay: '0.4s'}}>
             <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Building scalable web apps, real-time AI pipelines, and international e-invoicing—with{' '}
+              Building scalable web apps, real-time AI pipelines, and international e-invoicing-with{' '}
               <span className="font-semibold text-gray-800 dark:text-gray-100">TypeScript</span>,{' '}
               <span className="font-semibold text-gray-800 dark:text-gray-100">NestJS</span>,{' '}
               <span className="font-semibold text-gray-800 dark:text-gray-100">Rails</span>,{' '}

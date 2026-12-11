@@ -18,9 +18,8 @@ const experience: ExperienceRole[] = [
     period: '2013 – Present',
     location: 'Gliwice, Poland · Remote',
     summary:
-      'Lead cross-functional engineering work on client and product platforms—architecture, delivery, modernization, AI pipelines, and multi-country e-invoicing.',
+      'Lead cross-functional engineering work on client and product platforms-architecture, delivery, modernization, AI pipelines, and multi-country e-invoicing.',
     highlights: [
-      'Technical leadership: led cross-functional engineering squads (3–5 developers) through the full SDLC, owning system architecture, technical discovery, and code reviews',
       'Legacy modernization: transitioned Rails 4.2 to 7.x, replaced Ember 1.4/CoffeeScript frontends with React and ES6, updated UI frameworks to Bootstrap 5',
       'AI document audit & procurement: multimodal RAG document pipelines (Python, NestJS) and automated vendor scoring for enterprise client applications',
       'International e-invoicing: compliance infrastructure for KSeF (Poland), ZUGFeRD (Germany), and Factur-X (France) across a microservices architecture',

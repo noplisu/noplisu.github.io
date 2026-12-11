@@ -41,7 +41,7 @@ const skillCategories: SkillCategory[] = [
           {
             name: "Claude Academy: Claude 101",
             image: "claude-101.png",
-            description: "Anthropic Claude Academy introduction to Claude — core product capabilities and getting started as a builder.",
+            description: "Anthropic Claude Academy introduction to Claude - core product capabilities and getting started as a builder.",
             externalLink: "https://academy.claude.com/verify/756b1bd56499ff0f51da77fa07cf39a2",
             featured: false,
           },
@@ -60,7 +60,7 @@ const skillCategories: SkillCategory[] = [
             featured: true,
           },
           {
-            name: "Claude Academy: AI Fluency — Framework and foundations",
+            name: "Claude Academy: AI Fluency - Framework and foundations",
             image: "ai-fluency-framework-and-foundations.png",
             description: "Anthropic Claude Academy foundations course on the AI Fluency framework for effective human–AI collaboration.",
             externalLink: "https://academy.claude.com/verify/6a75a9fa44f6d3e58bd53b19204c2521",
@@ -94,7 +94,7 @@ const skillCategories: SkillCategory[] = [
             externalLink: "https://app-eu1.hubspot.com/academy/achievements/2t1bnm40/en/1/grzegorz-lisowski/inbound-marketing-certified",
             featured: true,
           },
-          // Kept in source for Credly wall / future use — not shown in Broader toolkit
+          // Kept in source for Credly wall / future use - not shown in Broader toolkit
           {
             name: "Containers & Kubernetes Essentials",
             image: "https://images.credly.com/size/80x80/images/fadae326-142d-4855-a42f-f0b07e65eac1/image.png",
@@ -112,7 +112,7 @@ const skillCategories: SkillCategory[] = [
           {
             name: "Generative AI Essentials for Software Developers",
             image: "https://images.credly.com/size/80x80/images/afaacd18-d4a9-48af-b54c-846615756ec7/image.png",
-            description: "Credly badge for IBM Generative AI Essentials — related Credly credential kept for archive.",
+            description: "Credly badge for IBM Generative AI Essentials - related Credly credential kept for archive.",
             externalLink: "https://www.credly.com/badges/079b1116-d474-42c3-ba74-ee565c120e97",
             featured: false,
           },

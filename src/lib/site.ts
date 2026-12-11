@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const SITE_URL = 'https://noplisu.com'
 export const SITE_TITLE = 'Grzegorz Lisowski | Senior Full-Stack & AI Engineer'
 export const SITE_DESCRIPTION =
-  'Senior Full-Stack & AI Engineer—TypeScript, NestJS, Rails, Python, Go. AI pipelines, RAG, e-invoicing, and legacy modernization. Open to remote roles.'
+  'Senior Full-Stack & AI Engineer-TypeScript, NestJS, Rails, Python, Go. AI pipelines, RAG, e-invoicing, and legacy modernization. Open to remote roles.'
 export const PROFILE_PHOTO = '/glisowski.jpg'
 // 1200×630 share card, used wherever a page has no image of its own.
 export const DEFAULT_IMAGE = '/og-image.jpg'
@@ -35,7 +35,7 @@ export function pageMetadata({
     alternates: {
       canonical: path,
       types: {
-        'application/rss+xml': [{ url: '/rss.xml', title: 'Grzegorz Lisowski — Blog' }],
+        'application/rss+xml': [{ url: '/rss.xml', title: 'Grzegorz Lisowski - Blog' }],
       },
     },
     openGraph: {

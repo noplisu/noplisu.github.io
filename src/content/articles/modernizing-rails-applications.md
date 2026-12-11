@@ -65,7 +65,7 @@ hieroglyphics.
 
 The situation was clear: if we wanted to scale, maintain, and innovate, we
 needed to bring the project into the modern Rails ecosystem. This wouldn’t be
-a quick fix—it would be a journey.
+a quick fix-it would be a journey.
 
 ---
 
@@ -143,7 +143,7 @@ system overhead. This alone cut our average boot time from \~10 seconds to \~3
 seconds in development mode.
 
 For real-time file watching, we added the `listen` gem, which improved file
-reload performance—a welcome quality-of-life enhancement for developers.
+reload performance-a welcome quality-of-life enhancement for developers.
 
 ---
 
@@ -229,7 +229,7 @@ in the long run. Simplifying the stack paid off.
 
 ## Conclusion
 
-Modernizing a legacy Rails application isn’t just about upgrading versions—it’s
+Modernizing a legacy Rails application isn’t just about upgrading versions-it’s
 about transforming challenges into opportunities for growth. By removing
 outdated tools, enhancing security with Rails 7.1, and embracing modern
 development standards, we revitalized an aging system. The result? A
@@ -239,8 +239,8 @@ the time to modernize and unlock your application’s full potential.
 
 For teams considering a similar upgrade, our story proves that with patience,
 planning, and the right tools (like Decaffeinate and Bootsnap), even the most
-daunting legacy systems can be brought back to life. The rewards—from improved
-performance to happier developers—are well worth the effort.
+daunting legacy systems can be brought back to life. The rewards-from improved
+performance to happier developers-are well worth the effort.
 
 ---
 

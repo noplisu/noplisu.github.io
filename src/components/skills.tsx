@@ -16,7 +16,7 @@ export default function Skills() {
             Technical Expertise
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Core stack first—what I use to ship production systems day to day
+            Core stack first-what I use to ship production systems day to day
           </p>
         </div>
 

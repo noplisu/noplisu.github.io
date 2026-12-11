@@ -9,7 +9,7 @@ export default function Experience() {
             Experience
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Technical leadership, legacy modernization, AI pipelines, and multi-country e-invoicing—aligned with my CV
+            Legacy modernization, AI pipelines, and multi-country e-invoicing
           </p>
         </div>
 

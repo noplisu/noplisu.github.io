@@ -14,7 +14,7 @@ export const profile = {
   summary:
     'Senior Full-Stack & AI Engineer with extensive experience building scalable web applications, real-time AI pipelines, and international e-invoicing infrastructure. Expertise in TypeScript, Node.js, NestJS, React, Python, Go, and Ruby on Rails. Proven track record in legacy modernization, distributed system design, and open-source contributions across remote engineering teams.',
   education:
-    'MSc & B.Eng. in Computer Science — University of Silesia & Silesian University of Technology',
+    'MSc & B.Eng. in Computer Science - University of Silesia & Silesian University of Technology',
   certifications: [
     'Qdrant Essentials',
     'Claude Academy: AI Fluency for builders',

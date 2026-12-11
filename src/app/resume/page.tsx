@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
   path: '/resume',
-  title: `CV | ${profile.name} — ${profile.title}`,
+  title: `CV | ${profile.name} - ${profile.title}`,
   description: profile.summary,
 })
 
@@ -42,9 +42,6 @@ export default function ResumePage() {
 
           <article className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border border-gray-100 dark:border-gray-700 p-8 sm:p-10 print:shadow-none print:border-0 print:rounded-none">
             <header className="mb-8 border-b border-gray-200 dark:border-gray-700 pb-6">
-              <p className="text-sm font-semibold text-green-700 dark:text-green-400 mb-2">
-                Open to full-time remote roles
-              </p>
               <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100">
                 {profile.name}
               </h1>
@@ -72,7 +69,7 @@ export default function ResumePage() {
                 {coreSkills.map((skill) => (
                   <li key={skill.name} className="text-sm text-gray-700 dark:text-gray-300">
                     <span className="font-semibold text-gray-900 dark:text-gray-100">{skill.name}</span>
-                    <span className="text-gray-500 dark:text-gray-400"> — {skill.detail}</span>
+                    <span className="text-gray-500 dark:text-gray-400"> - {skill.detail}</span>
                   </li>
                 ))}
               </ul>

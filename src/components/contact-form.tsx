@@ -17,7 +17,7 @@ export default function ContactForm() {
                 <span className="text-3xl" aria-hidden>✓</span>
               </div>
               <h2 className="text-4xl font-bold gradient-text mb-4">
-                Thanks — I&apos;ll reply soon
+                Thanks - I&apos;ll reply soon
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
                 I usually respond within 24 hours. Meanwhile you can browse selected work or download the CV.
@@ -48,7 +48,7 @@ export default function ContactForm() {
                 Let&apos;s talk about a role
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                Recruiters and hiring managers welcome—open to full-time remote opportunities in full-stack and AI engineering.
+                Recruiters and hiring managers welcome-open to full-time remote opportunities in full-stack and AI engineering.
               </p>
             </div>
 

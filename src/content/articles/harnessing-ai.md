@@ -1,6 +1,6 @@
 ---
 title: "Harnessing AI: Build your own coding agent"
-description: "How I built Fractal Engine—a minimal CLI coding assistant with an agent loop, OpenRouter tool calling, and a small set of filesystem tools you can extend yourself."
+description: "How I built Fractal Engine-a minimal CLI coding assistant with an agent loop, OpenRouter tool calling, and a small set of filesystem tools you can extend yourself."
 excerpt: "You do not need a productized IDE agent to understand how coding agents work. Here is the harness I built: one loop, a handful of tools, and the guardrails that keep it useful."
 author: "Grzegorz Lisowski"
 publishedAt: "2026-08-29T00:00:00.000Z"
@@ -36,10 +36,10 @@ This case study walks through the pieces: what an agent needs, how tools are def
 
 Strip away branding and a coding agent is four moving parts:
 
-1. **A model client** — Fractal uses the OpenAI-compatible SDK pointed at [OpenRouter](https://openrouter.ai/), so you can swap models with an env var (`FRACTAL_MODEL`) without rewriting the loop.
-2. **A conversation** — a list of messages: system prompt, user turns, assistant turns, and tool results. That list *is* the agent’s memory for the session.
-3. **An agent loop** — the code that calls the model, runs the tools it asks for, and decides when to stop. It gets its own section below.
-4. **Tools** — small, typed functions the model can invoke: Grep, Glob, Read, Write, StrReplace, Bash, and so on.
+1. **A model client** - Fractal uses the OpenAI-compatible SDK pointed at [OpenRouter](https://openrouter.ai/), so you can swap models with an env var (`FRACTAL_MODEL`) without rewriting the loop.
+2. **A conversation** - a list of messages: system prompt, user turns, assistant turns, and tool results. That list *is* the agent’s memory for the session.
+3. **An agent loop** - the code that calls the model, runs the tools it asks for, and decides when to stop. It gets its own section below.
+4. **Tools** - small, typed functions the model can invoke: Grep, Glob, Read, Write, StrReplace, Bash, and so on.
 
 The entry point is thin: parse flags (`-p` for a single prompt, `-i` for interactive), resolve `--cwd`, build the initial system message, and hand off to the loop.
 
@@ -103,7 +103,7 @@ The built-in set mirrors what you expect from a coding assistant:
 
 `WriteSections` exists for a practical reason: large HTML (or any big file) is painful to shove through a single JSON string argument. Splitting into ordered sections reduces escaping failures. When that still breaks, the system prompt steers the model toward a Bash heredoc or base64 via `Write`.
 
-Tool output is truncated (`MAX_TOOL_OUTPUT`) so one noisy `find` or `cat` cannot blow the context window. Unknown tools and bad JSON become error *strings* returned to the model—not process crashes—so the agent can recover on the next turn.
+Tool output is truncated (`MAX_TOOL_OUTPUT`) so one noisy `find` or `cat` cannot blow the context window. Unknown tools and bad JSON become error *strings* returned to the model-not process crashes-so the agent can recover on the next turn.
 
 ---
 
@@ -129,12 +129,12 @@ That `messages` array is not free-form chat text. It is a typed transcript the A
 
 | Role | Who writes it | What it carries |
 |------|---------------|-----------------|
-| `system` | Your harness | Rules, cwd, tool preferences—set once at the start |
+| `system` | Your harness | Rules, cwd, tool preferences-set once at the start |
 | `user` | The human (or `-p`) | The task for this turn |
 | `assistant` | The model | Either a final answer (`content`) or one or more `tool_calls` |
 | `tool` | Your harness | The string result of a tool, linked back by `tool_call_id` |
 
-A plain chatbot only ever sees `system` / `user` / `assistant` with string content. An agent adds the fourth role and a structured shape on the assistant turn: instead of (or alongside) prose, the model returns `tool_calls`—named functions plus JSON arguments. Your code runs them locally and appends `role: "tool"` messages. The *next* model call sees those results as part of history, as if the assistant had looked at the filesystem and come back with notes.
+A plain chatbot only ever sees `system` / `user` / `assistant` with string content. An agent adds the fourth role and a structured shape on the assistant turn: instead of (or alongside) prose, the model returns `tool_calls`-named functions plus JSON arguments. Your code runs them locally and appends `role: "tool"` messages. The *next* model call sees those results as part of history, as if the assistant had looked at the filesystem and come back with notes.
 
 ### What a tool call looks like on the wire
 
@@ -179,7 +179,7 @@ Suppose the user asks to list Python files. After the system prompt and user mes
 Three details matter:
 
 1. **`tool_calls` live on the assistant message**, not as a separate role. Fractal’s `assistant_message_to_dict` copies `id`, `type`, and `function.{name,arguments}` into the history so the provider can match later tool results.
-2. **`arguments` are a JSON *string***, even when nested. The harness parses that string before calling `tool.execute`. Invalid JSON becomes an error string in a `tool` message—the model gets another turn to recover.
+2. **`arguments` are a JSON *string***, even when nested. The harness parses that string before calling `tool.execute`. Invalid JSON becomes an error string in a `tool` message-the model gets another turn to recover.
 3. **`tool_call_id` must match**. Each `role: "tool"` reply points at the call it answers. Without that link, the API cannot attach “Glob returned these paths” to “you asked for Glob.”
 
 A single assistant turn can request several tools at once. Fractal executes them in order and appends one `tool` message per call before asking the model again.
@@ -210,7 +210,7 @@ A few details matter in practice:
 
 - **Max iterations** (default 25) stop runaway loops when the model keeps grepping forever.
 - **Verbose mode** logs turns and tool names to stderr; otherwise a spinner shows “Thinking” / “Running Grep…”.
-- **API failures** (402 credits, 429 rate limits, connection errors) return a clear status instead of leaving a half-broken history in interactive mode—the failed user turn can be dropped so a retry does not duplicate context.
+- **API failures** (402 credits, 429 rate limits, connection errors) return a clear status instead of leaving a half-broken history in interactive mode-the failed user turn can be dropped so a retry does not duplicate context.
 
 ---
 
@@ -224,7 +224,7 @@ Fractal keeps guardrails light but deliberate:
 
 **Path and process safety.** Tools resolve paths relative to the chosen `--cwd`. Bash runs with a timeout. Output is truncated. Directory skips ignore `.git`, `node_modules`, `.venv`, and similar noise.
 
-**Recoverable failures.** Invalid JSON arguments and tool exceptions become messages the model can read. The prompt explicitly says: if Write fails on JSON, switch strategy—do not retry the same broken approach.
+**Recoverable failures.** Invalid JSON arguments and tool exceptions become messages the model can read. The prompt explicitly says: if Write fails on JSON, switch strategy-do not retry the same broken approach.
 
 **Operational knobs.** `--max-tokens`, `--max-iterations`, and model selection via env vars let you trade cost and depth without editing code. Free or low-credit OpenRouter keys force you to learn that token budgets are part of the harness, not an afterthought.
 
@@ -261,13 +261,13 @@ Fractal is intentionally small. It does not try to match Cursor or Claude Code; 
 
 **Schema and description are UX for the model.** Vague tool descriptions produce vague calls. Precise parameters and “prefer X over Y” hints in both the schema and the system prompt reduce flailing.
 
-**JSON is a bottleneck.** Large file writes fail in entertaining ways. Dedicated tools (`WriteSections`), heredocs, and base64 are not polish—they are survival strategies for tool-calling APIs.
+**JSON is a bottleneck.** Large file writes fail in entertaining ways. Dedicated tools (`WriteSections`), heredocs, and base64 are not polish-they are survival strategies for tool-calling APIs.
 
 **Return errors as data.** Crashing the process on a bad path teaches the user nothing. Returning `Error: …` teaches the model.
 
 **Abstraction has a cost.** Frameworks hide the message list and the tool registry. Building them once by hand makes every other agent framework legible.
 
-**Credits and tokens are design constraints.** A 402 from OpenRouter is not just ops—it forces you to decide what “enough context” means for a coding turn.
+**Credits and tokens are design constraints.** A 402 from OpenRouter is not just ops-it forces you to decide what “enough context” means for a coding turn.
 
 ---
 
