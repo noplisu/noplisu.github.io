@@ -20,10 +20,10 @@ export default function Navbar() {
   }, [])
 
   const navItems: { href: string; label: string; download?: boolean }[] = [
-    { href: '/#experience', label: 'Experience' },
     { href: '/#projects', label: 'Work' },
+    { href: '/#experience', label: 'Experience' },
     { href: '/#skills', label: 'Skills' },
-    { href: '/#blog', label: 'Blog' },
+    { href: '/blog', label: 'Blog' },
   ]
 
   return (

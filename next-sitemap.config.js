@@ -14,6 +14,8 @@ const articleLastmod = Object.fromEntries(
       return [`/blog/${data.slug}`, new Date(data.updatedAt || data.publishedAt).toISOString()];
     })
 );
+// The blog index changes whenever its newest article does.
+articleLastmod['/blog'] = Object.values(articleLastmod).sort().at(-1);
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {

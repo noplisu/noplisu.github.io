@@ -3,7 +3,7 @@ import SectionHeader from '@/components/section-header'
 
 export default function Experience() {
   return (
-    <section className="py-20 sm:py-24 border-t border-line bg-surface" id="experience">
+    <section className="py-20 sm:py-24 border-t border-line" id="experience">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title="Experience"

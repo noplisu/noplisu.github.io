@@ -70,10 +70,10 @@ export default function Home() {
       <JsonLd data={structuredData} />
       <Navbar />
       <Hero />
-      <Experience />
       <Projects />
-      <Skills />
       <Blog />
+      <Experience />
+      <Skills />
       <ContactForm />
     </>
   )

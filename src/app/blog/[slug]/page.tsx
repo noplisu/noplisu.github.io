@@ -259,7 +259,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <Navbar />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
-        <Link href="/#blog" className="text-sm font-medium text-muted hover:text-ink transition-colors">
+        <Link href="/blog" className="text-sm font-medium text-muted hover:text-ink transition-colors">
           ← All articles
         </Link>
 
@@ -344,7 +344,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         {/* Back to Blog */}
         <div className="mt-12">
-          <Link href="/#blog" className="font-semibold text-ink hover:text-brand-text transition-colors">
+          <Link href="/blog" className="font-semibold text-ink hover:text-brand-text transition-colors">
             ← All articles
           </Link>
         </div>

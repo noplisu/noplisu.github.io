@@ -23,7 +23,7 @@ export default function SeriesNav({ series }: { series: SeriesContext }) {
             <span className={titleClass}>{prev.title}</span>
           </Link>
         ) : (
-          <Link href="/#blog" className={cardClass}>
+          <Link href="/blog" className={cardClass}>
             <span className={labelClass}>← Blog</span>
             <span className={titleClass}>All articles</span>
           </Link>

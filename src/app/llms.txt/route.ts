@@ -19,6 +19,7 @@ export function GET() {
 ## Profile
 
 - [Portfolio](${absoluteUrl('/')}): Experience, projects, skills and contact
+- [Blog](${absoluteUrl('/blog')}): All articles, with the RAG series in reading order
 - [CV](${absoluteUrl('/resume')}): Full résumé as a web page
 - [CV (PDF)](${absoluteUrl(CV_PDF_PATH)}): Downloadable résumé
 - [GitHub](${profile.github}): Open-source code, including the projects described in the articles

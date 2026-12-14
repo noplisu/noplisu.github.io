@@ -5,14 +5,14 @@ import { useForm, ValidationError } from '@formspree/react';
 import { CV_PDF_PATH, profile } from '@/data/profile';
 
 const fieldClass =
-  'w-full px-4 py-3 rounded-lg border border-line bg-canvas text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand/60 focus:border-transparent transition-shadow';
+  'w-full px-4 py-3 rounded-lg border border-line bg-surface text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand/60 focus:border-transparent transition-shadow';
 const labelClass = 'block text-sm font-medium text-ink mb-2';
 
 export default function ContactForm() {
   const [state, handleSubmit] = useForm('xqkvozrr');
 
   return (
-    <section id="contact-form" className="py-20 sm:py-24 border-t border-line bg-surface">
+    <section id="contact-form" className="py-20 sm:py-24 border-t border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-4">

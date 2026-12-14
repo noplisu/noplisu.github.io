@@ -2,33 +2,27 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Article } from '@/lib/markdown'
 import SectionHeader from '@/components/section-header'
+import ArticleRow, { articleMeta } from '@/components/blog/article-row'
 
-const formatDate = (dateString: string) =>
-  new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
+// Home-page teaser: the newest article large on the left, the next few as a
+// list beside it. The full archive lives on /blog.
+const LIST_COUNT = 2
 
-const meta = (article: Article) =>
-  `${formatDate(article.publishedAt)} · ${article.readingTime} min read`
-
-// Newest article large on the left, the rest as a list beside it: no grid to
-// leave orphans, whatever the number of articles.
 export default function Blog({ articles }: { articles: Article[] }) {
-  const [lead, ...rest] = articles
+  const [lead, ...others] = articles
+  const rest = others.slice(0, LIST_COUNT)
   if (!lead) return null
 
   return (
-    <section className="py-20 sm:py-24 border-t border-line" id="blog">
+    <section className="py-20 sm:py-24 border-t border-line bg-surface" id="blog">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title="Blog"
           lede="Case studies on search, RAG, and agent tooling, built from scratch with the code on GitHub."
           aside={
-            <a href="/rss.xml" className="text-sm font-semibold text-muted hover:text-ink transition-colors">
-              RSS feed ↗
-            </a>
+            <Link href="/blog" className="text-sm font-semibold text-ink hover:text-brand-text transition-colors">
+              All {articles.length} articles →
+            </Link>
           }
         />
 
@@ -53,26 +47,14 @@ export default function Blog({ articles }: { articles: Article[] }) {
                 {lead.title}
               </h3>
               <p className="text-body leading-relaxed mb-4">{lead.excerpt}</p>
-              <p className="text-sm text-muted">{meta(lead)}</p>
+              <p className="text-sm text-muted">{articleMeta(lead)}</p>
             </Link>
           </article>
 
           <ul className="divide-y divide-line border-y border-line self-start">
             {rest.map((article) => (
               <li key={article.slug}>
-                <Link href={`/blog/${article.slug}`} className="group flex gap-4 py-5">
-                  {article.image && (
-                    <div className="relative w-24 h-16 sm:w-28 sm:h-[4.5rem] shrink-0 overflow-hidden rounded-lg ring-1 ring-line">
-                      <Image src={article.image} alt="" fill sizes="112px" className="object-cover" />
-                    </div>
-                  )}
-                  <div>
-                    <h3 className="font-semibold text-ink group-hover:text-brand-text transition-colors mb-1">
-                      {article.title}
-                    </h3>
-                    <p className="text-sm text-muted">{meta(article)}</p>
-                  </div>
-                </Link>
+                <ArticleRow article={article} />
               </li>
             ))}
           </ul>
