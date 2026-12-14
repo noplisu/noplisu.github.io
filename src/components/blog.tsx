@@ -23,7 +23,7 @@ export default function Blog({ articles }: { articles: Article[] }) {
     <section className="py-20 sm:py-24 border-t border-line" id="blog">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Writing"
+          title="Blog"
           lede="Case studies on search, RAG, and agent tooling, built from scratch with the code on GitHub."
           aside={
             <a href="/rss.xml" className="text-sm font-semibold text-muted hover:text-ink transition-colors">
@@ -60,11 +60,18 @@ export default function Blog({ articles }: { articles: Article[] }) {
           <ul className="divide-y divide-line border-y border-line self-start">
             {rest.map((article) => (
               <li key={article.slug}>
-                <Link href={`/blog/${article.slug}`} className="group block py-5">
-                  <h3 className="font-semibold text-ink group-hover:text-brand-text transition-colors mb-1">
-                    {article.title}
-                  </h3>
-                  <p className="text-sm text-muted">{meta(article)}</p>
+                <Link href={`/blog/${article.slug}`} className="group flex gap-4 py-5">
+                  {article.image && (
+                    <div className="relative w-24 h-16 sm:w-28 sm:h-[4.5rem] shrink-0 overflow-hidden rounded-lg ring-1 ring-line">
+                      <Image src={article.image} alt="" fill sizes="112px" className="object-cover" />
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="font-semibold text-ink group-hover:text-brand-text transition-colors mb-1">
+                      {article.title}
+                    </h3>
+                    <p className="text-sm text-muted">{meta(article)}</p>
+                  </div>
                 </Link>
               </li>
             ))}

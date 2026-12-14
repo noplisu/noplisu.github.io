@@ -3,6 +3,14 @@ import { CV_PDF_PATH, profile } from '@/data/profile'
 
 const stack = ['TypeScript', 'NestJS', 'React', 'Rails', 'Python', 'Go', 'RAG']
 
+// Each figure is backed by the experience or project data on this page.
+const stats = [
+  { value: `${new Date().getFullYear() - 2013}+ years`, label: 'shipping production software' },
+  { value: '10+', label: 'web, AR/VR, and back-office platforms delivered' },
+  { value: '275★', label: 'GOBL, the open-source e-invoicing SDK I contribute to' },
+  { value: '~45k', label: 'books searchable by meaning in Bookmantic' },
+]
+
 const socials = [
   { href: profile.github, label: 'GitHub' },
   { href: profile.linkedin, label: 'LinkedIn' },
@@ -38,7 +46,7 @@ export default function Hero() {
                 Download CV ↓
               </a>
               <a href="#projects" className="font-semibold text-ink hover:text-brand-text transition-colors">
-                Selected work →
+                View work →
               </a>
             </div>
 
@@ -67,6 +75,15 @@ export default function Hero() {
             className="order-first lg:order-none w-24 h-24 lg:w-56 lg:h-56 rounded-2xl ring-1 ring-line"
           />
         </div>
+
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 mt-16 pt-10 border-t border-line">
+          {stats.map((stat) => (
+            <li key={stat.value}>
+              <p className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">{stat.value}</p>
+              <p className="mt-1 text-sm text-muted leading-snug">{stat.label}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

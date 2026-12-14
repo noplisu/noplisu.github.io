@@ -12,10 +12,10 @@ export default function Skills() {
   const toolkit = skillCategories.filter((category) => category.title !== 'Certificates')
 
   return (
-    <section className="py-20 sm:py-24 border-t border-line" id="skills">
+    <section className="py-20 sm:py-24 border-t border-line bg-surface" id="skills">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Technical expertise"
+          title="Skills"
           lede="The stack I use to ship production systems day to day, then the wider toolkit."
         />
 

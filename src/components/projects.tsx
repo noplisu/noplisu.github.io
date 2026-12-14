@@ -58,7 +58,7 @@ export default function Projects() {
     <section className="py-20 sm:py-24 border-t border-line" id="projects">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Selected work"
+          title="Work"
           lede="Production platforms, open-source compliance tooling, and AI products."
         />
 
