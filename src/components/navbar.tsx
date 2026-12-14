@@ -24,14 +24,13 @@ export default function Navbar() {
     { href: '/#projects', label: 'Work' },
     { href: '/#skills', label: 'Skills' },
     { href: '/#blog', label: 'Blog' },
-    { href: CV_PDF_PATH, label: 'CV', download: true },
   ]
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-white/98 dark:bg-gray-900/98 backdrop-blur-lg shadow-medium dark:shadow-hard' 
-        : 'bg-white/98 dark:bg-gray-900/98 backdrop-blur-lg'
+      isScrolled
+        ? 'bg-canvas/85 backdrop-blur-lg border-b border-line'
+        : 'bg-canvas/85 backdrop-blur-lg border-b border-transparent'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -48,9 +47,7 @@ export default function Navbar() {
               height={40} 
               className="transition-opacity duration-300"
             />
-            <span className={`font-bold text-lg sm:text-xl transition-colors duration-300 ${
-              isScrolled ? 'text-gray-800 dark:text-gray-200' : 'text-gray-800 dark:text-gray-200'
-            }`}>
+            <span className="font-bold text-lg sm:text-xl text-ink">
               Grzegorz Lisowski
             </span>
           </Link>
@@ -63,7 +60,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   download
-                  className="font-medium transition-all duration-300 hover:scale-105 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-red-500"
+                  className="text-sm font-medium text-muted hover:text-ink transition-colors"
                 >
                   {item.label}
                 </a>
@@ -71,7 +68,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="font-medium transition-all duration-300 hover:scale-105 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-red-500"
+                  className="text-sm font-medium text-muted hover:text-ink transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -79,7 +76,7 @@ export default function Navbar() {
             )}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300"
+              className="p-2 rounded-lg transition-colors hover:bg-surface text-muted hover:text-ink"
               aria-label="Toggle dark mode"
             >
               {theme === 'dark' ? (
@@ -94,9 +91,9 @@ export default function Navbar() {
             </button>
             <Link
               href="/#contact-form"
-              className="bg-gradient-primary dark:bg-gradient-primary-dark text-white px-6 py-2 rounded-full font-medium shadow-soft dark:shadow-glow-red hover:shadow-glow dark:hover:shadow-glow-red-dark transform hover:-translate-y-0.5 transition-all duration-300"
+              className="text-sm font-semibold text-ink px-4 py-2 rounded-lg border border-line hover:border-muted transition-colors"
             >
-              Hire Me
+              Hire me
             </Link>
           </div>
 
@@ -104,7 +101,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center gap-2">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300"
+              className="p-2 rounded-lg transition-colors hover:bg-surface text-muted hover:text-ink"
               aria-label="Toggle dark mode"
             >
               {theme === 'dark' ? (
@@ -119,17 +116,17 @@ export default function Navbar() {
             </button>
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 rounded-lg transition-colors duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm"
+              className="p-2 rounded-lg transition-colors hover:bg-surface"
               aria-label="Toggle mobile menu"
             >
               <div className="w-6 h-6 flex flex-col justify-center space-y-1">
-                <span className={`block h-0.5 w-6 bg-gray-700 dark:bg-gray-300 transition-all duration-300 ${
+                <span className={`block h-0.5 w-6 bg-ink transition-all duration-300 ${
                   isMobileMenuOpen ? 'rotate-45 translate-y-1.5' : ''
                 }`}></span>
-                <span className={`block h-0.5 w-6 bg-gray-700 dark:bg-gray-300 transition-all duration-300 ${
+                <span className={`block h-0.5 w-6 bg-ink transition-all duration-300 ${
                   isMobileMenuOpen ? 'opacity-0' : ''
                 }`}></span>
-                <span className={`block h-0.5 w-6 bg-gray-700 dark:bg-gray-300 transition-all duration-300 ${
+                <span className={`block h-0.5 w-6 bg-ink transition-all duration-300 ${
                   isMobileMenuOpen ? '-rotate-45 -translate-y-1.5' : ''
                 }`}></span>
               </div>
@@ -141,7 +138,7 @@ export default function Navbar() {
         <div className={`md:hidden transition-all duration-300 overflow-hidden ${
           isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
         }`}>
-          <div className="py-4 space-y-2 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-lg mt-2 shadow-soft dark:shadow-hard border border-gray-100 dark:border-gray-800">
+          <div className="py-4 mb-4 space-y-1 bg-canvas rounded-lg mt-2 border border-line">
             {navItems.map((item) =>
               item.download ? (
                 <a
@@ -149,7 +146,7 @@ export default function Navbar() {
                   href={item.href}
                   download
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300 font-medium"
+                  className="block px-4 py-3 text-body hover:bg-surface hover:text-ink rounded-lg transition-colors font-medium"
                 >
                   {item.label}
                 </a>
@@ -158,7 +155,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300 font-medium"
+                  className="block px-4 py-3 text-body hover:bg-surface hover:text-ink rounded-lg transition-colors font-medium"
                 >
                   {item.label}
                 </Link>
@@ -167,9 +164,9 @@ export default function Navbar() {
             <Link
               href="/#contact-form"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block mx-4 mt-4 bg-gradient-primary dark:bg-gradient-primary-dark text-white px-6 py-3 rounded-full font-medium text-center shadow-soft dark:shadow-glow-red hover:shadow-glow dark:hover:shadow-glow-red-dark transition-all duration-300"
+              className="block mx-4 mt-3 px-6 py-3 rounded-lg border border-line text-ink font-semibold text-center hover:border-muted transition-colors"
             >
-              Hire Me
+              Hire me
             </Link>
           </div>
         </div>

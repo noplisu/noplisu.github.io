@@ -2,9 +2,9 @@ import Link from 'next/link';
 import type { SeriesContext } from '@/lib/markdown';
 
 const cardClass =
-  'flex-1 block rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 hover:border-primary-400 dark:hover:border-red-500 transition-colors duration-300';
-const labelClass = 'block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1';
-const titleClass = 'block font-semibold text-gray-900 dark:text-gray-100';
+  'group flex-1 block rounded-xl border border-line p-4 hover:border-muted transition-colors';
+const labelClass = 'block text-xs font-semibold uppercase tracking-wide text-muted mb-1';
+const titleClass = 'block font-semibold text-ink group-hover:text-brand-text transition-colors';
 
 // Previous/next links for an article in a series. The first part links back
 // to the blog instead of a previous part; the last part points to the RSS feed.
@@ -13,7 +13,7 @@ export default function SeriesNav({ series }: { series: SeriesContext }) {
 
   return (
     <nav aria-label={`${title}, part ${part} of ${total}`} className="my-10">
-      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 text-center">
+      <p className="text-sm text-muted mb-3">
         Part {part} of {total} in the series <span className="font-semibold">{title}</span>
       </p>
       <div className="flex flex-col sm:flex-row gap-4">

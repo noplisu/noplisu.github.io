@@ -3,31 +3,35 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 15, 23, 42;
-  --background-start-rgb: 248, 250, 252;
-  --background-end-rgb: 255, 255, 255;
-  --primary-rgb: 99, 102, 241;
-  --secondary-rgb: 139, 92, 246;
-  --accent-rgb: 236, 72, 153;
+  /* Space-separated so Tailwind can add alpha: rgb(var(--x) / 0.5) */
+  --canvas-rgb: 255 255 255;
+  --surface-rgb: 245 246 248;
+  --ink-rgb: 17 24 39;
+  --body-rgb: 55 65 81;
+  --muted-rgb: 107 114 128;
+  --line-rgb: 229 231 235;
+  --brand-rgb: 79 70 229;
+  --brand-text-rgb: 67 56 202;
+
+  /* Legacy names still used by older styles */
+  --foreground-rgb: 17, 24, 39;
+  --primary-rgb: 79, 70, 229;
+  --secondary-rgb: 67, 56, 202;
 }
 
-.dark {
-  --foreground-rgb: 229, 231, 235;
-  --background-start-rgb: 31, 41, 55;
-  --background-end-rgb: 17, 24, 39;
-  --primary-rgb: 220, 38, 38;
-  --secondary-rgb: 185, 28, 28;
-  --accent-rgb: 239, 68, 68;
-}
+html.dark {
+  --canvas-rgb: 11 15 23;
+  --surface-rgb: 19 25 36;
+  --ink-rgb: 248 250 252;
+  --body-rgb: 203 213 225;
+  --muted-rgb: 148 163 184;
+  --line-rgb: 33 39 51;
+  --brand-rgb: 220 38 38;
+  --brand-text-rgb: 248 113 113;
 
-html.dark,
-html.dark body {
-  --foreground-rgb: 229, 231, 235;
-  --background-start-rgb: 31, 41, 55;
-  --background-end-rgb: 17, 24, 39;
+  --foreground-rgb: 248, 250, 252;
   --primary-rgb: 220, 38, 38;
   --secondary-rgb: 185, 28, 28;
-  --accent-rgb: 239, 68, 68;
 }
 
 * {
@@ -36,23 +40,21 @@ html.dark body {
   margin: 0;
 }
 
-html {
+/* The page background lives on <html> as well as <body>: daisyUI sets a white
+   background on the root, and <body> is only as tall as the viewport, so a
+   body-only background ended after the first screen in dark mode. `:root`
+   matches daisyUI's selector so this rule wins. */
+:root {
   scroll-behavior: smooth;
-  height: 100%;
+  min-height: 100%;
+  background: rgb(var(--canvas-rgb));
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      135deg,
-      rgb(var(--background-start-rgb)) 0%,
-      rgb(var(--background-end-rgb)) 100%
-    );
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  color: rgb(var(--body-rgb));
+  background: rgb(var(--canvas-rgb));
   font-feature-settings: "rlig" 1, "calt" 1;
   min-height: 100%;
-  height: 100%;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -83,7 +85,7 @@ body {
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: rgb(31, 41, 55);
+  background: rgb(var(--canvas-rgb));
 }
 
 ::-webkit-scrollbar-thumb {
@@ -96,122 +98,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(99, 102, 241);
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgb(220, 38, 38);
-}
-
-/* Smooth animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-.animate-fade-in-left {
-  animation: fadeInLeft 0.6s ease-out;
-}
-
-.animate-fade-in-right {
-  animation: fadeInRight 0.6s ease-out;
-}
-
-.animate-pulse-slow {
-  animation: pulse 2s ease-in-out infinite;
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, rgb(var(--primary-rgb)), rgb(var(--secondary-rgb)));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.1;
-  display: inline-block;
-  padding: 0.1em 0;
-}
-
-/* Glass morphism effect */
-.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Custom button styles */
-.btn-primary {
-  background: linear-gradient(135deg, rgb(var(--primary-rgb)), rgb(var(--secondary-rgb)));
-  transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
-}
-
-/* Card hover effects */
-.card-hover {
-  transition: all 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-}
-
-/* Line clamp utility */
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Focus styles */
-.focus-ring {
-  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  background: rgb(var(--muted-rgb));
 }
 
 /* Smooth scrolling for anchor links */
@@ -221,35 +108,8 @@ html {
 
 /* Custom selection color */
 ::selection {
-  background-color: rgb(99, 102, 241);
+  background-color: rgb(var(--brand-rgb));
   color: white;
-}
-
-.dark ::selection {
-  background-color: rgb(220, 38, 38);
-  color: white;
-}
-
-/* Loading states */
-.loading {
-  position: relative;
-  overflow: hidden;
-}
-
-.loading::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-  animation: loading 1.5s infinite;
-}
-
-@keyframes loading {
-  0% { left: -100%; }
-  100% { left: 100%; }
 }
 
 /* Code block styling for better mobile rendering */

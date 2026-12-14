@@ -19,12 +19,12 @@ export default function ResumePage() {
   return (
     <>
       <Navbar />
-      <main className="pt-24 pb-16 min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-900 to-white dark:to-gray-800">
+      <main className="pt-24 pb-16 min-h-screen">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10 print:hidden">
             <Link
               href="/"
-              className="text-primary-600 dark:text-red-400 font-medium hover:underline"
+              className="text-sm font-medium text-muted hover:text-ink transition-colors"
             >
               ← Back to portfolio
             </Link>
@@ -32,7 +32,7 @@ export default function ResumePage() {
               <a
                 href={CV_PDF_PATH}
                 download
-                className="inline-flex items-center justify-center px-6 py-2.5 bg-gradient-primary dark:bg-gradient-primary-dark text-white font-semibold rounded-full shadow-soft hover:shadow-glow dark:hover:shadow-glow-red transition-all duration-300"
+                className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand/90 transition-colors"
               >
                 Download PDF
               </a>
@@ -40,7 +40,7 @@ export default function ResumePage() {
             </div>
           </div>
 
-          <article className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border border-gray-100 dark:border-gray-700 p-8 sm:p-10 print:shadow-none print:border-0 print:rounded-none">
+          <article className="bg-white dark:bg-surface rounded-2xl border border-line p-8 sm:p-10 print:shadow-none print:border-0 print:rounded-none">
             <header className="mb-8 border-b border-gray-200 dark:border-gray-700 pb-6">
               <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100">
                 {profile.name}
@@ -52,7 +52,7 @@ export default function ResumePage() {
               <p className="text-gray-600 dark:text-gray-400 mt-3 leading-relaxed">
                 {profile.summary}
               </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-sm text-primary-600 dark:text-red-400">
+              <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-sm text-brand-text">
                 <a href={`mailto:${profile.email}`} className="hover:underline">{profile.email}</a>
                 <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="hover:underline">{profile.phone}</a>
                 <a href={profile.website} className="hover:underline">noplisu.com</a>

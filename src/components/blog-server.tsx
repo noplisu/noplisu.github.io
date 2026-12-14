@@ -1,8 +1,6 @@
-import { getAllArticles } from '@/lib/markdown';
-import BlogClient from './blog';
+import { getAllArticles } from '@/lib/markdown'
+import Blog from './blog'
 
 export default function BlogServer() {
-  const articles = getAllArticles();
-  
-  return <BlogClient articles={articles} />;
+  return <Blog articles={getAllArticles()} />
 }

@@ -5,7 +5,7 @@ export default function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center justify-center px-6 py-2.5 bg-gradient-primary dark:bg-gradient-primary-dark text-white font-semibold rounded-full shadow-soft hover:shadow-glow dark:hover:shadow-glow-red transition-all duration-300 print:hidden"
+      className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-line text-ink font-semibold hover:border-muted transition-colors print:hidden"
     >
       Print page
     </button>

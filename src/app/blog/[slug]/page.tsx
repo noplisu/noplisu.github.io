@@ -4,6 +4,7 @@ import { getArticleBySlug, getAllArticles, getSeriesContext } from '@/lib/markdo
 import SeriesNav from '@/components/blog/series-nav';
 import profile from '@/data/profile';
 import Link from 'next/link';
+import Image from 'next/image';
 import hljs from 'highlight.js';
 import Navbar from '@/components/navbar';
 import JsonLd from '@/components/json-ld';
@@ -89,6 +90,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     inLanguage: 'en',
   };
 
+  const categoryLabel: Record<typeof article.category, string> = {
+    technical: 'Technical',
+    tutorial: 'Tutorial',
+    'case-study': 'Case study',
+    opinion: 'Opinion',
+  };
+
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
@@ -155,7 +163,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         .replace(/`([^`]+)`/g, '<code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-sm font-mono text-gray-800 dark:text-gray-200">$1</code>')
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-gray-900 dark:text-gray-100">$1</strong>')
         .replace(/\*(.*?)\*/g, '<em class="italic">$1</em>')
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary-600 dark:text-red-500 hover:text-primary-700 dark:hover:text-red-600 underline" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-brand-text underline" target="_blank" rel="noopener noreferrer">$1</a>')
         .replace(/^---$/gim, '<hr class="my-8 border-gray-300 dark:border-gray-700" />');
 
       // GFM tables (after inline formatting so cells keep code/bold/links)
@@ -243,77 +251,46 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-900 to-white dark:to-gray-800">
+    <div className="min-h-screen">
       <JsonLd data={structuredData} />
       <Navbar />
 
-      {/* Article Header */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
-        <Link
-          href="/#blog"
-          className="inline-flex items-center text-primary-600 dark:text-red-500 hover:text-primary-700 dark:hover:text-red-600 font-medium transition-colors duration-300 mb-8"
-        >
-          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-          Back to Blog
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+        <Link href="/#blog" className="text-sm font-medium text-muted hover:text-ink transition-colors">
+          ← All articles
         </Link>
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center px-4 py-2 bg-primary-100 dark:bg-red-900/30 text-primary-800 dark:text-red-300 rounded-full text-sm font-medium mb-6">
-            <span className="w-2 h-2 bg-primary-600 dark:bg-red-600 rounded-full mr-2"></span>
-            {article.category.replace('-', ' ').toUpperCase()}
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold gradient-text mb-6 leading-tight">
+
+        {/* Article Header */}
+        <header className="mt-10 mb-10">
+          <p className="text-sm font-medium text-muted mb-4">{categoryLabel[article.category]}</p>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-tight mb-6">
             {article.title}
           </h1>
-          <p className="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
-            {article.description}
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-500 dark:text-gray-400 mb-8">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-primary dark:bg-gradient-primary-dark rounded-full flex items-center justify-center">
-                <span className="text-white font-bold text-sm">GL</span>
-              </div>
-              <span className="font-medium">By {article.author}</span>
-            </div>
-            <div className="flex items-center space-x-1">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-              </svg>
-              <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-              {wasUpdated && (
-                <span>
-                  {' '}· Updated <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
-                </span>
-              )}
-            </div>
-            <div className="flex items-center space-x-1">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-              <span>{article.readingTime} min read</span>
+          <p className="text-xl text-body leading-relaxed mb-8">{article.description}</p>
+          <div className="flex items-center gap-3 text-sm text-muted">
+            <Image src="/glisowski.jpg" alt="" width={40} height={40} className="rounded-full" />
+            <div>
+              <p className="font-medium text-ink">{article.author}</p>
+              <p>
+                <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+                {wasUpdated && (
+                  <>
+                    {' '}· Updated <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
+                  </>
+                )}
+                {' '}· {article.readingTime} min read
+              </p>
             </div>
           </div>
-        </div>
-
-        {/* Tags */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {article.tags.map((tag, index) => (
-            <span
-              key={index}
-              className="px-3 py-1 bg-primary-100 dark:bg-red-900/30 text-primary-800 dark:text-red-300 text-sm rounded-full font-medium"
-            >
-              #{tag}
-            </span>
-          ))}
-        </div>
+          <p className="mt-6 text-sm text-muted">{article.tags.map((tag) => `#${tag}`).join('  ')}</p>
+        </header>
 
         {series && <SeriesNav series={series} />}
 
         {/* Article Content */}
-        <article className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft dark:shadow-hard p-8 lg:p-12 border border-gray-100 dark:border-gray-700">
+        <article>
           <div
-            className="markdown-content prose prose-lg max-w-none dark:prose-invert prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-headings:font-bold prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-relaxed prose-a:text-primary-600 dark:prose-a:text-red-500 prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 dark:prose-strong:text-gray-100 prose-code:text-gray-800 dark:prose-code:text-gray-200 prose-code:bg-gray-100 dark:prose-code:bg-gray-700 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-pre:bg-gray-900 dark:prose-pre:bg-gray-950 prose-pre:text-gray-100 dark:prose-pre:text-gray-200 prose-li:text-gray-700 dark:prose-li:text-gray-300 prose-hr:border-gray-300 dark:prose-hr:border-gray-700"
+            className="markdown-content prose prose-lg max-w-none dark:prose-invert prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-headings:font-bold prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-relaxed prose-a:text-brand-text prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 dark:prose-strong:text-gray-100 prose-code:text-gray-800 dark:prose-code:text-gray-200 prose-code:bg-gray-100 dark:prose-code:bg-gray-700 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-pre:bg-gray-900 dark:prose-pre:bg-gray-950 prose-pre:text-gray-100 dark:prose-pre:text-gray-200 prose-li:text-gray-700 dark:prose-li:text-gray-300 prose-hr:border-gray-300 dark:prose-hr:border-gray-700"
             dangerouslySetInnerHTML={{
               __html: markdownToHtml(article.content)
             }}
@@ -323,11 +300,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         {series && <SeriesNav series={series} />}
 
         {/* Author Bio: points to the code and the next article */}
-        <div className="mt-16 bg-gradient-to-r from-primary-50 dark:from-gray-800 to-blue-50 dark:to-gray-800 rounded-2xl p-8 border border-gray-100 dark:border-gray-700">
+        <div className="mt-16 pt-10 border-t border-line">
           <div className="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6">
-            <div className="w-16 h-16 shrink-0 bg-gradient-primary dark:bg-gradient-primary-dark rounded-full flex items-center justify-center shadow-soft dark:shadow-glow-red">
-              <span className="text-white font-bold text-xl">GL</span>
-            </div>
+            <Image src="/glisowski.jpg" alt="" width={64} height={64} className="shrink-0 rounded-full" />
             <div className="flex-1">
               <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-1">{article.author}</h3>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{profile.title}</p>
@@ -337,7 +312,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     <span className="font-semibold">Code: </span>
                     <a
                       href={article.repo}
-                      className="text-primary-600 dark:text-red-500 hover:underline"
+                      className="text-brand-text hover:underline"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -348,14 +323,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 {readNext && (
                   <li>
                     <span className="font-semibold">Read next: </span>
-                    <Link href={`/blog/${readNext.slug}`} className="text-primary-600 dark:text-red-500 hover:underline">
+                    <Link href={`/blog/${readNext.slug}`} className="text-brand-text hover:underline">
                       {readNext.title}
                     </Link>
                   </li>
                 )}
                 <li>
                   <span className="font-semibold">Subscribe: </span>
-                  <a href="/rss.xml" className="text-primary-600 dark:text-red-500 hover:underline">
+                  <a href="/rss.xml" className="text-brand-text hover:underline">
                     RSS feed with new articles
                   </a>
                 </li>
@@ -365,15 +340,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </div>
 
         {/* Back to Blog */}
-        <div className="mt-12 text-center">
-          <Link
-            href="/#blog"
-            className="inline-flex items-center px-8 py-4 bg-gradient-primary dark:bg-gradient-primary-dark text-white font-semibold rounded-full shadow-soft dark:shadow-glow-red hover:shadow-glow dark:hover:shadow-glow-red-dark transform hover:-translate-y-1 transition-all duration-300"
-          >
-            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-            Back to All Articles
+        <div className="mt-12">
+          <Link href="/#blog" className="font-semibold text-ink hover:text-brand-text transition-colors">
+            ← All articles
           </Link>
         </div>
       </div>
