@@ -56,7 +56,7 @@ export default function ContactForm() {
               <a href={CV_PDF_PATH} download className="text-brand-text hover:underline">
                 Download CV ↓
               </a>
-              <a href="/#projects" className="text-brand-text hover:underline">
+              <a href="#projects" className="text-brand-text hover:underline">
                 View work →
               </a>
             </div>

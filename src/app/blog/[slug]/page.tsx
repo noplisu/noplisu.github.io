@@ -11,9 +11,10 @@ import JsonLd from '@/components/json-ld';
 import { absoluteUrl, pageMetadata, PERSON_ID, SITE_URL } from '@/lib/site';
 
 interface ArticlePageProps {
-  params: {
+  // Next.js 15 passes route params as a Promise.
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -23,8 +24,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: ArticlePageProps): Metadata {
-  const article = getArticleBySlug(params.slug);
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getArticleBySlug(slug);
   if (!article) return {};
 
   const base = pageMetadata({
@@ -51,7 +53,8 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
-  const article = getArticleBySlug(params.slug);
+  const { slug } = await params;
+  const article = getArticleBySlug(slug);
 
   if (!article) {
     notFound();
